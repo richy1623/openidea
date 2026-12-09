@@ -108,7 +108,8 @@ export function parseJavaArgs(args: readonly string[]): JavaCommandLine {
       vmArgs.push(a, args[++i] ?? "");
       continue;
     }
-    if (a.startsWith("-")) {
+    // `@file` is a launcher argument file, as in `vm_options_end`: a VM option, not the main class.
+    if (a.startsWith("-") || a.startsWith("@")) {
       vmArgs.push(a);
       continue;
     }

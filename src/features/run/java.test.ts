@@ -427,6 +427,14 @@ describe("java command lines", () => {
     expect(parseJavaArgs(["-Dx=1"]).mainClass).toBeNull();
   });
 
+  it("keeps an @argfile before the main class among the VM options", () => {
+    const parsed = parseJavaArgs(["@C:\\opts\\a.vmoptions", "-cp", "${classpath}", "a.Main", "@prog.args"]);
+    expect(parsed.vmArgs).toEqual(["@C:\\opts\\a.vmoptions"]);
+    expect(parsed.mainClass).toBe("a.Main");
+    expect(parsed.programArgs).toEqual(["@prog.args"]);
+    expect(parseJavaArgs(["@opts"]).mainClass).toBeNull();
+  });
+
   it("substitutes the classpath and the project JDK", () => {
     const c = applicationConfig({ className: "a.Main" }, "src/main/java/a/Main.java");
     const r = resolveJavaCommand({ ...c, args: ["-Dx=1", ...c.args, "arg"] }, info);
